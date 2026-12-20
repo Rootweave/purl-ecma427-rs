@@ -1,0 +1,23 @@
+[package]
+name = "purl-ecma427"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+resolver = "3"
+description = "Package URL (PURL) parsing, building and validation conforming to ECMA-427 and the registered PURL type definitions"
+license = "MIT"
+repository = "https://github.com/Rootweave/purl-ecma427-rs"
+documentation = "https://docs.rs/purl-ecma427"
+readme = "README.md"
+keywords = ["purl", "package-url", "ecma-427", "sbom", "cyclonedx"]
+categories = ["parser-implementations", "encoding", "development-tools"]
+include = ["src/**/*.rs", "tests/**/*.rs", "tests/data/**/*.json", "tests/data/spec/LICENSE", "tests/data/spec/SPEC_COMMIT", "README.md", "CHANGELOG.md", "LICENSE", "Cargo.toml"]
+
+[lib]
+name = "purl_ecma427"
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1.6"
+serde_json = "1"
