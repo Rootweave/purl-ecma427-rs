@@ -37,6 +37,8 @@
 #[doc = include_str!("../README.md")]
 struct ReadmeDoctests;
 
+mod casing;
+mod casing_data;
 mod patterns;
 mod rules;
 mod types;
@@ -45,8 +47,14 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::str::FromStr;
 
+pub use casing_data::UNICODE_VERSION;
 use rules::{lookup, Requirement};
 pub use types::SPEC_COMMIT;
+
+/// Unicode 16.0 case mapping as used for normalization (ECMA-427 5.5), exposed for comparison.
+pub mod case {
+    pub use crate::casing::{lower, upper};
+}
 
 /// Error for a string or components that do not form a valid PURL.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -400,7 +408,7 @@ fn is_databricks(url: &str) -> bool {
 fn pypi_name(name: &str) -> String {
     let mut out = String::with_capacity(name.len());
     let mut in_run = false;
-    for char in name.to_lowercase().chars() {
+    for char in casing::lower(name).chars() {
         if matches!(char, '-' | '_' | '.') {
             if !in_run {
                 out.push('-');
@@ -425,7 +433,7 @@ fn check_type_specific(
         "cpan" => {
             // "When present, it represents the CPAN author/publisher ID (CPANID) and shall be uppercase."
             for segment in namespace_segments.iter_mut() {
-                *segment = segment.to_uppercase();
+                *segment = casing::upper(segment);
             }
             if name.contains("::") {
                 // "A distribution name shall not contain the string '::'".
@@ -442,7 +450,7 @@ fn check_type_specific(
         }
         "mlflow" if qualifiers.get("repository_url").is_some_and(|url| is_databricks(url)) => {
             // Databricks model names are case insensitive and lowercased; others are kept as-is.
-            name = name.to_lowercase();
+            name = casing::lower(&name);
         }
         _ => {}
     }
@@ -488,17 +496,17 @@ fn finish(
         if rules.namespace.lowercase {
             namespace_segments = namespace_segments
                 .iter()
-                .map(|segment| segment.to_lowercase())
+                .map(|segment| casing::lower(segment))
                 .collect();
         }
         if rules.name_rule.lowercase {
-            name = name.to_lowercase();
+            name = casing::lower(&name);
         }
         if rules.version.lowercase {
-            version = version.map(|version| version.to_lowercase());
+            version = version.map(|version| casing::lower(&version));
         }
         if rules.subpath.lowercase {
-            subpath_segments = subpath_segments.iter().map(|segment| segment.to_lowercase()).collect();
+            subpath_segments = subpath_segments.iter().map(|segment| casing::lower(segment)).collect();
         }
         if ty == "pypi" {
             name = pypi_name(&name);

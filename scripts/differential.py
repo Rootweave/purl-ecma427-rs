@@ -19,6 +19,7 @@ ATOMS = [
     "repository_url=https://x.databricks.com/y", "repository_url=adb-1.azuredatabricks.net",
     "repository_url=https://u@X.Databricks.com:1/", "repository_url=http://[x", "#SRC/X", "ä", "Σ",
     "\U0001f600", "\x00", "K", "uuid=1", "checksum=sha1:a,sha256:b", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "%2F%2F",
+    "%EA%9F%8C", "%EA%9F%8E", "%C6%9B", "%CE%A3", "\u03a3", "\u0295", "%C4%B0", "\u0130", "%C3%9F", "luarocks/",
 ]
 
 

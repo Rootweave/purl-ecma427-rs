@@ -219,3 +219,24 @@ fn accessors_and_traits() {
     set.insert(purl.clone());
     assert!(set.contains(&PackageUrl::parse("pkg:pypi/django@5.0?file_name=x.whl#src").unwrap()));
 }
+
+#[test]
+fn unicode_16_case_mapping() {
+    assert_eq!(purl_ecma427::UNICODE_VERSION, "16.0.0");
+    let cases = [
+        ("pkg:pypi/%EA%9F%8E", "pkg:pypi/%EA%9F%8E"),
+        ("pkg:pypi/%EA%9F%8C", "pkg:pypi/%EA%9F%8D"),
+        ("pkg:luarocks/%CA%95%CE%A3", "pkg:luarocks/%CA%95%CF%82"),
+        ("pkg:luarocks/%CE%A3", "pkg:luarocks/%CF%83"),
+        ("pkg:pypi/%C4%B0", "pkg:pypi/i%CC%87"),
+        ("pkg:cpan/%C6%9B/x", "pkg:cpan/%EA%9F%9C/x"),
+        ("pkg:cpan/stra%C3%9Fe/x", "pkg:cpan/STRASSE/x"),
+    ];
+    for (given, expected) in cases {
+        assert_eq!(canon(given), expected, "{given}");
+    }
+    use purl_ecma427::case::lower;
+    assert_eq!(lower("A'\u{3a3}'"), "a'\u{3c2}'");
+    assert_eq!(lower("A\u{3a3}B"), "a\u{3c3}b");
+    assert_eq!(lower("'\u{3a3}"), "'\u{3c3}");
+}
