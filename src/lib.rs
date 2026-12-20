@@ -513,6 +513,8 @@ fn finish(
             }
             _ => {}
         }
+        // No registered type requires or prohibits a version today; these rules
+        // apply as soon as a definition does (the Python package tests them).
         match rules.version.requirement {
             Requirement::Required if version.is_none() => {
                 return Err(PurlError::new(format!("type {ty:?} requires a version")));
