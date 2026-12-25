@@ -5,6 +5,8 @@ Usage: python3 -I scripts/generate.py ../purl-ecma427/src/purl_ecma427/_types.py
 Rust has no regex engine without a dependency, so each permitted-characters
 pattern of a type definition maps to a hand-written check in src/patterns.rs.
 An unknown pattern stops the generator: implement a check for it first.
+Afterwards run `cargo fmt`, and `cargo clean -p purl-ecma427` before testing (a stale build
+once made the new rules look absent).
 """
 
 import importlib.util
